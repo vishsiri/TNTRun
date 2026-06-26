@@ -51,6 +51,9 @@ public class StatusManager {
 
 	public void disableArena() {
 		enabled = false;
+		if (arena.getStatusManager().isArenaRunning()) {
+			arena.getGameHandler().setGameEndReason("DISABLED");
+		}
 		// drop players
 		for (Player player : arena.getPlayersManager().getPlayersCopy()) {
 			arena.getPlayerHandler().leavePlayer(player, Messages.arenadisabling, "");

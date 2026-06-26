@@ -46,6 +46,11 @@ public class VoteSign implements SignType {
 		Player player = e.getPlayer();
 		Arena arena = plugin.amanager.getPlayerArena(player.getName());
 		if (arena != null) {
+			if (!arena.getStructureManager().isAutoStart()) {
+				Messages.sendMessage(player, Messages.playercannotvote);
+				e.setCancelled(true);
+				return;
+			}
 			if (arena.getPlayerHandler().vote(player)) {
 				Messages.sendMessage(player, Messages.playervotedforstart);
 			} else {

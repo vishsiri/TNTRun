@@ -60,8 +60,9 @@ public class ScoreboardHandler {
 			s = FormattingCodesParser.parseFormattingCodes(s).replace("{ARENA}", arena.getArenaName());
 			s = s.replace("{PS}", arena.getPlayersManager().getPlayersCount() + "");
 			s = s.replace("{MPS}", arena.getStructureManager().getMaxPlayers() + "");
-			s = s.replace("{COUNT}", arena.getGameHandler().count + "");
-			s = s.replace("{VOTES}", arena.getPlayerHandler().getVotesRequired(arena) + "");
+			s = s.replace("{COUNT}", getWaitingCountdownText());
+			s = s.replace("{VOTES}", getWaitingVotesText());
+			s = s.replace("{START_STATUS}", getWaitingStartStatus());
 			s = s.replace("{DJ}", arena.getPlayerHandler().getDoubleJumps(player.getName()) + "");
 			s = s.replace("{MIN}", String.valueOf(arena.getStructureManager().getMinPlayers()));
 
@@ -69,6 +70,36 @@ public class ScoreboardHandler {
 			size--;
 		}
 		player.setScoreboard(scoreboard);
+	}
+
+	private String getWaitingCountdownText() {
+		if (arena.getStatusManager().isArenaStarting()) {
+			return String.valueOf(arena.getGameHandler().count);
+		}
+		if (!arena.getStructureManager().isAutoStart()) {
+			return "Waiting for admin";
+		}
+		return String.valueOf(arena.getGameHandler().count);
+	}
+
+	private String getWaitingVotesText() {
+		if (!arena.getStructureManager().isAutoStart()) {
+			return "Admin only";
+		}
+		return String.valueOf(arena.getPlayerHandler().getVotesRequired(arena));
+	}
+
+	private String getWaitingStartStatus() {
+		if (arena.getStatusManager().isArenaStarting()) {
+			return "Starting in " + arena.getGameHandler().count + "s";
+		}
+		if (!arena.getStructureManager().isAutoStart()) {
+			return "Waiting for admin";
+		}
+		if (arena.getPlayersManager().getPlayersCount() < arena.getStructureManager().getMinPlayers()) {
+			return "Waiting for players";
+		}
+		return "Ready";
 	}
 
 	public void removeScoreboard(Player player) {

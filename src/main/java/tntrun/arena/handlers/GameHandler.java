@@ -17,6 +17,9 @@
 
 package tntrun.arena.handlers;
 
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -37,6 +40,7 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.scheduler.BukkitRunnable;
 import tntrun.TNTRun;
 import tntrun.arena.Arena;
+import tntrun.datahandler.GameLogs.GameLogEntry;
 import tntrun.events.ArenaStartEvent;
 import tntrun.events.ArenaTimeoutEvent;
 import tntrun.events.PlayerWinArenaEvent;
@@ -173,6 +177,12 @@ public class GameHandler {
 	private int startingPlayers;
 	private boolean forceStartByCmd;
 	private boolean hasTimeLimit;
+	private long gameStartedAt;
+	private boolean gameLogged;
+	private String gameWinner;
+	private String gameEndReason = "STOPPED";
+	private List<String> gameStartPlayers = new ArrayList<>();
+	private long gameEndedAt;
 
 	/**
 	 * Start the arena, removing the waiting scoreboard from spectator-only players.
@@ -180,6 +190,7 @@ public class GameHandler {
 	private void startArena() {
 		arena.getStatusManager().setRunning(true);
 		startingPlayers = arena.getPlayersManager().getPlayersCount();
+		startGameLog();
 		if (Utils.debug()) {
 			plugin.getLogger().info("Arena " + arena.getArenaName() + " started");
 			plugin.getLogger().info("Players in arena: " + startingPlayers);
@@ -241,12 +252,14 @@ public class GameHandler {
 					if (Utils.debug()) {
 						plugin.getLogger().info("GH calling stopArena...");
 					}
+					setGameEndReason("NO_PLAYERS");
 					stopArena();
 					return;
 				}
 				// kick all players if time is out
 				if (isTimedOut()) {
 					plugin.getServer().getPluginManager().callEvent(new ArenaTimeoutEvent(arena));
+					setGameEndReason("TIMEOUT");
 					places.clear();
 					for (Player player : arena.getPlayersManager().getPlayersCopy()) {
 						arena.getPlayerHandler().leavePlayer(player, Messages.arenatimeout, "");
@@ -282,6 +295,7 @@ public class GameHandler {
 			return;
 		}
 		arena.getStatusManager().setRunning(false);
+		recordGameLog();
 		for (Player player : arena.getPlayersManager().getAllParticipantsCopy()) {
 			if (Utils.debug()) {
 				plugin.getLogger().info("stopArena is removing player " + player.getName());
@@ -295,6 +309,10 @@ public class GameHandler {
 		lostPlayers = 0;
 		timeremaining = 0;
 		forceStartByCmd = false;
+		gameStartedAt = 0L;
+		gameEndedAt = 0L;
+		gameWinner = null;
+		gameEndReason = "STOPPED";
 		places.clear();
 		arena.getPlayerHandler().clearRewardedPlayers();
 		arena.getPlayersManager().setWinner(null);
@@ -410,6 +428,8 @@ public class GameHandler {
 		if (plugin.useStats() && isStatsActive()) {
 			plugin.getStats().addWins(player, 1);
 		}
+		gameWinner = player.getName();
+		setGameEndReason("COMPLETED");
 		arena.getPlayersManager().setWinner(player.getName());
 		TitleMsg.sendFullTitle(player, TitleMsg.win, TitleMsg.subwin, 20, 60, 20, plugin);
 		arena.getPlayerHandler().clearPotionEffects(player);
@@ -705,5 +725,71 @@ public class GameHandler {
 
 	protected boolean isStatsActive() {
 		return activeStats;
+	}
+
+	public void setGameEndReason(String reason) {
+		if (reason != null && !reason.isEmpty()) {
+			gameEndReason = reason;
+			if (gameEndedAt <= 0L) {
+				gameEndedAt = System.currentTimeMillis();
+			}
+		}
+	}
+
+	private void startGameLog() {
+		gameStartedAt = System.currentTimeMillis();
+		gameLogged = false;
+		gameWinner = null;
+		gameEndReason = "STOPPED";
+		gameEndedAt = 0L;
+		gameStartPlayers = getPlayerNames(arena.getPlayersManager().getPlayers());
+	}
+
+	private void recordGameLog() {
+		if (gameLogged || gameStartedAt <= 0L) {
+			return;
+		}
+		gameLogged = true;
+
+		String reason = gameEndReason;
+		if (reason.equals("STOPPED")) {
+			if (!arena.getStatusManager().isArenaEnabled()) {
+				reason = "DISABLED";
+			} else if (arena.getPlayersManager().getPlayersCount() == 0) {
+				reason = "NO_PLAYERS";
+			}
+		}
+
+		Map<Integer, String> placements = new HashMap<>();
+		if (gameWinner != null) {
+			placements.put(1, gameWinner);
+		}
+		int maxLoggedPlaces = Math.min(arena.getStructureManager().getMaxFinalPositions(), startingPlayers);
+		for (int place = 2; place <= maxLoggedPlaces; place++) {
+			if (places.containsKey(place)) {
+				placements.put(place, places.get(place));
+			}
+		}
+
+		plugin.getGameLogs().logGame(new GameLogEntry(
+			arena.getArenaName(),
+			gameStartedAt,
+			gameEndedAt > 0L ? gameEndedAt : System.currentTimeMillis(),
+			reason,
+			new ArrayList<>(gameStartPlayers),
+			getPlayerNames(arena.getPlayersManager().getPlayers()),
+			getPlayerNames(arena.getPlayersManager().getSpectators()),
+			placements,
+			lostPlayers
+		));
+	}
+
+	private List<String> getPlayerNames(Collection<Player> players) {
+		List<String> names = new ArrayList<>();
+		for (Player player : players) {
+			names.add(player.getName());
+		}
+		Collections.sort(names);
+		return names;
 	}
 }

@@ -66,6 +66,11 @@ shop:
   # item to use to show player's monetary balance in shop
   showmoneyitem: GOLD_INGOT
 #
+# log each completed, timed out, disabled or emptied game to game-logs.yml
+gamelogs:
+  enabled: true
+  logtoconsole: false
+#
 # give players free doublejumps when arena starts
 freedoublejumps:
   enabled: false
@@ -231,7 +236,7 @@ scoreboard:
   - '&c '
   - '&fVotes needed: &6&l{VOTES}'
   - '&d '
-  - '&fStarting in: &6&l{COUNT}'
+  - '&fStatus: &6&l{START_STATUS}'
   playing:
   - '&fPlaying TNTRun'
   - '&fon arena: &6&l{ARENA}'

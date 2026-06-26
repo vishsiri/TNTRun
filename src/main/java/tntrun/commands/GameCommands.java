@@ -327,6 +327,10 @@ public class GameCommands implements CommandExecutor {
 				Messages.sendMessage(player, Messages.playercannotvote);
 				return false;
 			}
+			if (!arena.getStructureManager().isAutoStart()) {
+				Messages.sendMessage(player, Messages.playercannotvote);
+				return false;
+			}
 			if (arena.getPlayerHandler().vote(player)) {
 				Messages.sendMessage(player, Messages.playervotedforstart);
 			} else {

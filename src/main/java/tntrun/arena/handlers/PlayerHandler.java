@@ -605,6 +605,9 @@ public class PlayerHandler {
 	 * @return true if player voted successfully
 	 */
 	public boolean vote(Player player) {
+		if (!arena.getStructureManager().isAutoStart()) {
+			return false;
+		}
 		if (!votes.contains(player.getName())) {
 			votes.add(player.getName());
 

@@ -167,6 +167,10 @@ public class RestrictionHandler implements Listener {
 				Messages.sendMessage(player, arena.getStatusManager().getFormattedMessage(Messages.arenastarting));
 				return;
 			}
+			if (!arena.getStructureManager().isAutoStart()) {
+				Messages.sendMessage(player, Messages.playercannotvote);
+				return;
+			}
 			if (arena.getPlayerHandler().vote(player)) {
 				Messages.sendMessage(player, Messages.playervotedforstart);
 			} else {

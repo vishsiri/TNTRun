@@ -47,6 +47,7 @@ import tntrun.commands.GameCommands;
 import tntrun.commands.setup.SetupCommandsHandler;
 import tntrun.commands.setup.SetupTabCompleter;
 import tntrun.datahandler.ArenasManager;
+import tntrun.datahandler.GameLogs;
 import tntrun.datahandler.PlayerDataStore;
 import tntrun.datahandler.ScoreboardManager;
 import tntrun.eventhandler.HeadsPlusHandler;
@@ -87,6 +88,7 @@ public class TNTRun extends JavaPlugin {
 	private Stats stats;
 	private MySQL mysql;
 	private Shop shop;
+	private GameLogs gameLogs;
 
 	public ArenasManager amanager;
 	private ScoreboardManager scoreboardManager;
@@ -118,6 +120,7 @@ public class TNTRun extends JavaPlugin {
 		amanager = new ArenasManager();
 		menus = new Menus(this);
 		parties = new Parties(this);
+		gameLogs = new GameLogs(this);
 
 		version = getDescription().getVersion();
 		setupPlugin();
@@ -169,6 +172,7 @@ public class TNTRun extends JavaPlugin {
 		amanager = null;
 		pdata = null;
 		stats = null;
+		gameLogs = null;
 		log = null;
 	}
 
@@ -445,6 +449,10 @@ public class TNTRun extends JavaPlugin {
 
 	public Shop getShop() {
 		return shop;
+	}
+
+	public GameLogs getGameLogs() {
+		return gameLogs;
 	}
 
 	public String getLatestRelease() {
