@@ -92,6 +92,7 @@ public class GameCommands implements CommandExecutor {
 				player.sendMessage(ChatColor.GOLD + "Status " + ChatColor.DARK_GRAY + "............................ " + ChatColor.RED + arenaStatus);
 				player.sendMessage(ChatColor.GOLD + "Min Players " + ChatColor.DARK_GRAY + "..............." + bigspace + ChatColor.RED + arena.getStructureManager().getMinPlayers());
 				player.sendMessage(ChatColor.GOLD + "Max Players " + ChatColor.DARK_GRAY + "............." + bigspace + ChatColor.RED + arena.getStructureManager().getMaxPlayers());
+				player.sendMessage(ChatColor.GOLD + "Auto Start " + ChatColor.DARK_GRAY + "................" + bigspace + ChatColor.RED + (arena.getStructureManager().isAutoStart() ? "Enabled" : "Disabled"));
 				player.sendMessage(ChatColor.GOLD + "Time Limit " + ChatColor.DARK_GRAY + "...................... " + ChatColor.RED + arena.getStructureManager().getTimeLimit() + " seconds");
 				player.sendMessage(ChatColor.GOLD + "Countdown " + ChatColor.DARK_GRAY + ".................. " + ChatColor.RED + arena.getStructureManager().getCountdown() + " seconds");
 				player.sendMessage(ChatColor.GOLD + "Teleport to " + ChatColor.DARK_GRAY + "................ " + ChatColor.RED + Utils.getTitleCase(arena.getStructureManager().getTeleportDestination().toString()));
@@ -278,6 +279,7 @@ public class GameCommands implements CommandExecutor {
 			player.spigot().sendMessage(Utils.getTextComponent("/trsetup setregenerationdelay {arena} {ticks}", true), Utils.getTextComponent(Messages.setupregendelay));
 			player.spigot().sendMessage(Utils.getTextComponent("/trsetup setmaxplayers {arena} {players}", true), Utils.getTextComponent(Messages.setupmax));
 			player.spigot().sendMessage(Utils.getTextComponent("/trsetup setminplayers {arena} {players}", true), Utils.getTextComponent(Messages.setupmin));
+			player.spigot().sendMessage(Utils.getTextComponent("/trsetup setautostart {arena} {true/false}", true), Utils.getTextComponent(Messages.setupautostart));
 			player.spigot().sendMessage(Utils.getTextComponent("/trsetup setvotepercent {arena} {0<votepercent<1}", true), Utils.getTextComponent(Messages.setupvote));
 			player.spigot().sendMessage(Utils.getTextComponent("/trsetup settimelimit {arena} {seconds}", true), Utils.getTextComponent(Messages.setuptimelimit));
 			player.spigot().sendMessage(Utils.getTextComponent("/trsetup setcountdown {arena} {seconds}", true), Utils.getTextComponent(Messages.setupcountdown));

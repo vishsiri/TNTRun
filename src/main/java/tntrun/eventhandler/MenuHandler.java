@@ -310,6 +310,15 @@ public class MenuHandler implements Listener {
 					plugin.getMenus().buildConfigMenu(player, arena, 1);
 				}
 				return;
+			case 28:
+				if (page == 2) {
+					if (arena.getStatusManager().isArenaEnabled()) {
+						Messages.sendMessage(player, Messages.arenanotdisabled.replace("{ARENA}", arenaname));
+						return;
+					}
+					arena.getStructureManager().toggleAutoStart();
+				}
+				break;
 			case 31:
 				player.closeInventory();
 				return;

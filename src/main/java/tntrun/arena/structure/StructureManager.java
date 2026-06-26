@@ -78,6 +78,7 @@ public class StructureManager {
 	private boolean shopEnabled = true;
 	private int maxFinalPositions = 3;
 	private boolean enableOnRestart = true;
+	private boolean autoStart = true;
 	private String menuItem;
 	private String menuPvpItem;
 
@@ -320,6 +321,10 @@ public class StructureManager {
 		return enableOnRestart;
 	}
 
+	public boolean isAutoStart() {
+		return autoStart;
+	}
+
 	public void setArenaFinished(boolean finished) {
 		this.finished = finished;
 	}
@@ -467,6 +472,14 @@ public class StructureManager {
 		this.maxFinalPositions = size > 0 ? size : 1;
 	}
 
+	public void setAutoStart(boolean autoStart) {
+		this.autoStart = autoStart;
+	}
+
+	public void toggleAutoStart() {
+		this.autoStart = !autoStart;
+	}
+
 	public void setCurrency(Material currency) {
 		if (currency.isAir()) {
 			this.currency = null;
@@ -546,6 +559,7 @@ public class StructureManager {
 		config.set("commandOnStop", null);
 		config.set("displayfinalpositions", maxFinalPositions);
 		config.set("enableOnRestart", enableOnRestart);
+		config.set("autoStart", autoStart);
 		config.set("shop.enabled", shopEnabled);
 		config.set("menu.item", menuItem);
 		config.set("menu.pvpitem", menuPvpItem);
@@ -607,6 +621,7 @@ public class StructureManager {
 		}
 		maxFinalPositions = config.getInt("displayfinalpositions", maxFinalPositions);
 		enableOnRestart = config.getBoolean("enableOnRestart", true);
+		autoStart = config.getBoolean("autoStart", true);
 		shopEnabled = config.getBoolean("shop.enabled", true);
 		menuItem = config.getString("menu.item", "");
 		menuPvpItem = config.getString("menu.pvpitem", "");

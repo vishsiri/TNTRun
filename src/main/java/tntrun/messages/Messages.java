@@ -152,6 +152,7 @@ public class Messages {
 	public static String setupregendelay = "Set delay before players can re-join arena (Default: 60)";
 	public static String setupmax = "Set maximum players for arena (Default: 15)";
 	public static String setupmin = "Set minimum players for arena (Default: 2)";
+	public static String setupautostart = "Set whether arena starts automatically when minimum players is reached (Default: true)";
 	public static String setupvote = "Set vote percentage to force-start arena (Default: 0.75)";
 	public static String setuptimelimit = "Set a time limit for arena (Default: 300 seconds)";
 	public static String setupcountdown = "Set a countdown for arena (Default: 15 seconds)";
@@ -342,6 +343,7 @@ public class Messages {
 		setupregendelay = config.getString("setupregendelay", setupregendelay);
 		setupmax = config.getString("setupmax", setupmax);
 		setupmin = config.getString("setupmin", setupmin);
+		setupautostart = config.getString("setupautostart", setupautostart);
 		setupvote = config.getString("setupvote", setupvote);
 		setuptimelimit = config.getString("setuptimelimit", setuptimelimit);
 		setupcountdown = config.getString("setupcountdown", setupcountdown);
@@ -516,6 +518,7 @@ public class Messages {
 		config.set("setupregendelay", setupregendelay);
 		config.set("setupmax", setupmax);
 		config.set("setupmin", setupmin);
+		config.set("setupautostart", setupautostart);
 		config.set("setupvote", setupvote);
 		config.set("setuptimelimit", setuptimelimit);
 		config.set("setupcountdown", setupcountdown);

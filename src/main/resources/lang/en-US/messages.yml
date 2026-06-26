@@ -113,6 +113,7 @@ setupdelay: Set delay for removing block when player steps on it
 setupregendelay: 'Set delay before players can re-join arena (Default: 60)'
 setupmax: 'Set maximum players for arena (Default: 15)'
 setupmin: 'Set minimum players for arena (Default: 2)'
+setupautostart: 'Set whether arena starts automatically when minimum players is reached (Default: true)'
 setupvote: 'Set vote percentage to force-start arena (Default: 0.75)'
 setuptimelimit: 'Set a time limit for arena (Default: 300 seconds)'
 setupcountdown: 'Set a countdown for arena (Default: 15 seconds)'

@@ -395,6 +395,14 @@ public class Menus {
 			case 27:
 				im.setDisplayName(ChatColor.GREEN + "<- Back");
 				break;
+			case 28:
+				im.setDisplayName(ChatColor.GREEN + "Set auto start status");
+				if (showhelp) {
+					lores.add(ChatColor.GRAY + "Click to enable or disable automatic start");
+					lores.add(ChatColor.GRAY + "when the arena reaches its minimum players.");
+				}
+				lores.add(status + (arena.getStructureManager().isAutoStart() ? "Enabled" : "Disabled"));
+				break;
 			case 31:
 				im.setDisplayName(ChatColor.GREEN + "Exit");
 				break;

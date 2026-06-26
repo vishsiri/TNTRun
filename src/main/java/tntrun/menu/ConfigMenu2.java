@@ -35,6 +35,7 @@ public enum ConfigMenu2 {
 	BROWN_CARPET(24),
 	ORANGE_CARPET(25),
 	ARROW(27),
+	COMPARATOR(28),
 	BARRIER(31);
 
 	private int slot;

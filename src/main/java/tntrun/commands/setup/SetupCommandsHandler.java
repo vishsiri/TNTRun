@@ -38,6 +38,7 @@ import tntrun.commands.setup.arena.EnableArena;
 import tntrun.commands.setup.arena.EnableKits;
 import tntrun.commands.setup.arena.FinishArena;
 import tntrun.commands.setup.arena.SetArena;
+import tntrun.commands.setup.arena.SetAutoStart;
 import tntrun.commands.setup.arena.SetBarColor;
 import tntrun.commands.setup.arena.SetCountdown;
 import tntrun.commands.setup.arena.SetCurrency;
@@ -108,6 +109,7 @@ public class SetupCommandsHandler implements CommandExecutor {
 		commandHandlers.put("deletespectate", new DeleteSpectatorSpawn(plugin));
 		commandHandlers.put("setmaxplayers", new SetMaxPlayers(plugin));
 		commandHandlers.put("setminplayers", new SetMinPlayers(plugin));
+		commandHandlers.put("setautostart", new SetAutoStart(plugin));
 		commandHandlers.put("setvotepercent", new SetVotePercent(plugin));
 		commandHandlers.put("setcountdown", new SetCountdown(plugin));
 		commandHandlers.put("setmoneyreward", new SetMoneyRewards(plugin));

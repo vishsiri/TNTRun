@@ -38,12 +38,14 @@ public class SetupTabCompleter implements TabCompleter {
 
 	private static final List<String> ARENA_COMMANDS = Arrays.asList("setarena", "setloselevel", "setspawn", "addspawn", "setspectate", "finish",
 			"deletespectate", "deletespawnpoints", "setgameleveldestroydelay", "setregenerationdelay", "setmaxplayers", "setminplayers", "setvotepercent",
-			"settimelimit", "setcountdown", "setmoneyreward", "setteleport", "enable", "disable", "setreward", "enablekits", "disablekits", "linkkit",
+			"setautostart", "settimelimit", "setcountdown", "setmoneyreward", "setteleport", "enable", "disable", "setreward", "enablekits", "disablekits", "linkkit",
 			"unlinkkit", "delete", "setdamage", "setfee", "setcurrency", "configure", "forcejoin");
 
 	private static final List<String> TELEPORT_COMMANDS = Arrays.asList("lobby", "previous");
 
 	private static final List<String> DAMAGE_COMMANDS = Arrays.asList("yes", "no", "zero");
+
+	private static final List<String> BOOLEAN_COMMANDS = Arrays.asList("true", "false");
 
 	@Override
 	public List<String> onTabComplete(CommandSender sender, Command cmd, String alias, String[] args) {
@@ -85,6 +87,9 @@ public class SetupTabCompleter implements TabCompleter {
 
 			} else if (args[0].equalsIgnoreCase("setdamage")) {
 				list.addAll(DAMAGE_COMMANDS);
+
+			} else if (args[0].equalsIgnoreCase("setautostart")) {
+				list.addAll(BOOLEAN_COMMANDS);
 
 			} else if (args[0].equalsIgnoreCase("linkkit")) {
 				list.addAll(TNTRun.getInstance().getKitManager().getKits());
